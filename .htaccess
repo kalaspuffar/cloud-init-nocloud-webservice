@@ -1,0 +1,9 @@
+RewriteEngine On
+Options -Indexes -MultiViews
+
+# Serve existing files as-is
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Everything else -> /config/index.php
+RewriteRule ^ /index.php [L,QSA]
